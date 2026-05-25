@@ -22,6 +22,7 @@ C_DEPS :=
 
 # Every subdirectory with source files must be described here
 SUBDIRS := \
+Application/User/Core/APP_HEADER \
 Application/User/Core/SWC_LED \
 Application/User/Core \
 Application/User/Startup \

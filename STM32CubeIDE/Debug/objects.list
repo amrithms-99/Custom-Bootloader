@@ -1,3 +1,4 @@
+"./Application/User/Core/APP_HEADER/App_Header.o"
 "./Application/User/Core/SWC_LED/APP_LED.o"
 "./Application/User/Core/UART_Manager.o"
 "./Application/User/Core/freertos.o"

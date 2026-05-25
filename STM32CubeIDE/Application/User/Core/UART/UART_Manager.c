@@ -6,10 +6,8 @@
  */
 
 //#include "main.h"
-#include "stdint.h"
-#include "string.h"
-#include "stdbool.h"
-#include "stm32f7xx_hal.h"
+
+#include "UART_Manager.h"
 
 #define BOTLOADER_CMD 0x64
 extern UART_HandleTypeDef huart3;
@@ -19,9 +17,10 @@ static uint8_t i = 0;
 static volatile bool Bootloader_DiagReq = false;
 static bool Jump_To_Bootloader;
 static uint8_t RX_Buffer[6];
-static char Cmd_Buffer[10];
+char Cmd_Buffer[10];
 static char byte ;
 static char TX_msg[]="Valid bootloader request\r\n";
+const bool OTA_flag;
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
@@ -43,7 +42,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 
 	if(Cmd_Buffer == 'BOOT\n')
 	{
-		Bootloader_DiagReq = true;
+		OTA_flag = true;
 	}
 
 	HAL_UART_Receive_IT(&huart3,(uint8_t*)RX_Buffer,1);

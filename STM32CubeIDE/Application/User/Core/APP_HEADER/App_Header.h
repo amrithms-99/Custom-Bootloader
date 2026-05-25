@@ -14,6 +14,7 @@ typedef struct
 	uint32_t magic_num;
 	uint32_t crc;
 	uint32_t size;
+	uint8_t OTA_Flag;
 }app_header_t ;
 
 #endif /* APPLICATION_USER_CORE_APP_HEADER_APP_HEADER_H_ */

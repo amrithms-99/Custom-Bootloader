@@ -45,8 +45,8 @@ _Min_Stack_Size = 0x400; /* required amount of stack */
 MEMORY
 {
   RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 512K
-  APP_HEADER    (rx)	: ORIGIN =Ox8010000,   LENGTH = 1K
-  FLASH    (rx)    : ORIGIN = 0x8010400,   LENGTH = 1984K
+  APP_HEADER    (rx)	: ORIGIN =0x8010000,   LENGTH = 32K
+  FLASH    (rx)    : ORIGIN = 0x8018000,   LENGTH = 1952K
   
 }
 
