@@ -326,35 +326,6 @@ void StartDefaultTask(void *argument)
 * @retval None
 */
 /* USER CODE END Header_UART_ReceiveMsg */
-void UART_ReceiveMsg(void *argument)
-{
-  /* USER CODE BEGIN UART_ReceiveMsg */
-  /* Infinite loop */
-  for(;;)
-  {
-
-    osDelay(1);
-  }
-  /* USER CODE END UART_ReceiveMsg */
-}
-
-/* USER CODE BEGIN Header_OTA_CheckBootReq */
-/**
-* @brief Function implementing the myTask03 thread.
-* @param argument: Not used
-* @retval None
-*/
-/* USER CODE END Header_OTA_CheckBootReq */
-void OTA_CheckBootReq(void *argument)
-{
-  /* USER CODE BEGIN OTA_CheckBootReq */
-  /* Infinite loop */
-  for(;;)
-  {
-    osDelay(1);
-  }
-  /* USER CODE END OTA_CheckBootReq */
-}
 
  /* MPU Configuration */
 

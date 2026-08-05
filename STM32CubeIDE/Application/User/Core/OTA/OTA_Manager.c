@@ -18,26 +18,26 @@ static app_header_t app_header;
 
 
 static uint8_t Flash_Write_Header();
-//void OTA_CheckBootReq(void *argument)
-//{
+void OTA_CheckBootReq(void *argument)
+{
 
-	//uint32_t flags;
-   // for (;;)
-    //{
-//        flags = osThreadFlagsWait(OTA_BOOT_REQUEST,osFlagsWaitAny, osWaitForever);
-//
-//        if (flags & OTA_BOOT_REQUEST)
-//        {
-//			app_header.OTA_Flag = 1;
-//			app_header.MagicNumber = 0xFFFF;
-//			app_header.ImageSize = 1; // dummy value. size is appended to binary file	 during build process
-//			app_header.CRCVal = 0; // dummy value. CRC is appended to binary file during build process
-//            Flash_Write_Header();
-//            NVIC_SystemReset();
-//        }
-   //}
+	uint32_t flags;
+    for (;;)
+    {
+        flags = osThreadFlagsWait(OTA_BOOT_REQUEST,osFlagsWaitAny, osWaitForever);
 
-//}
+        if (flags & OTA_BOOT_REQUEST)
+        {
+			app_header.OTA_Flag = 1;
+			app_header.MagicNumber = 0xFFFF;
+			app_header.ImageSize = 1; // dummy value. size is appended to binary file	 during build process
+			app_header.CRCVal = 0; // dummy value. CRC is appended to binary file during build process
+            Flash_Write_Header();
+            NVIC_SystemReset();
+        }
+   }
+
+}
 
 uint8_t Flash_Write_Header()
 {
