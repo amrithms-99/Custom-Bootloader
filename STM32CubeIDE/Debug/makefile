@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (13.3.rel1)
+# Toolchain: GNU Tools for STM32 (14.3.rel1)
 ################################################################################
 
 -include ../makefile.init
@@ -13,7 +13,9 @@ RM := rm -rf
 -include Drivers/STM32F7xx_HAL_Driver/subdir.mk
 -include Drivers/CMSIS/subdir.mk
 -include Application/User/Startup/subdir.mk
+-include Application/User/Core/UART/subdir.mk
 -include Application/User/Core/SWC_LED/subdir.mk
+-include Application/User/Core/OTA/subdir.mk
 -include Application/User/Core/APP_HEADER/subdir.mk
 -include Application/User/Core/subdir.mk
 -include objects.mk

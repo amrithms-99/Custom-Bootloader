@@ -15,17 +15,17 @@ char MSG[] = "HELLO\r\n";
 * @retval None
 */
 /* USER CODE END Header_StartTask02 */
-void StartTask02(void *argument)
+/*void LED_Blink(void *argument)
 {
-  /* USER CODE BEGIN StartTask02 */
-  /* Infinite loop */
-  for(;;)
-  {
-	HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+   //USER CODE BEGIN LED_Blink
+   //Infinite loop
+	 for(;;)
+	  {
+		//HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+		 HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_SET);
 
 
-    osDelay(500);
-  }
-  /* USER CODE END StartTask02 */
-}
-
+	    osDelay(500);
+	  }
+   //USER CODE END LED_Blink
+}*/

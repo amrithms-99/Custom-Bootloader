@@ -8,11 +8,10 @@
 #include "App_Header.h"
 __attribute__((section(".header")))
 
-volatile app_header_t app_header =
+static app_header_t app_header =
 {
-		.magic_num = 100,
-		.crc = 0,
-		.size = 0
+		.MagicNumber = 0xFFFF,
+		.ImageSize = 0xFF,
+		.CRCVal = 0,
 		.OTA_Flag = 0
-
 };

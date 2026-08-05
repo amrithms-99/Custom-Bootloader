@@ -1,6 +1,6 @@
 ################################################################################
 # Automatically-generated file. Do not edit!
-# Toolchain: GNU Tools for STM32 (13.3.rel1)
+# Toolchain: GNU Tools for STM32 (14.3.rel1)
 ################################################################################
 
 ELF_SRCS := 
@@ -23,7 +23,9 @@ C_DEPS :=
 # Every subdirectory with source files must be described here
 SUBDIRS := \
 Application/User/Core/APP_HEADER \
+Application/User/Core/OTA \
 Application/User/Core/SWC_LED \
+Application/User/Core/UART \
 Application/User/Core \
 Application/User/Startup \
 Drivers/CMSIS \

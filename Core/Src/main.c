@@ -19,8 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "cmsis_os.h"
-#include "APP_LED.h"
-//#include "APP_LED.h"
+
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -45,17 +44,24 @@
 
 UART_HandleTypeDef huart3;
 
-/* Definitions for defaultTask */
-osThreadId_t defaultTaskHandle;
-const osThreadAttr_t defaultTask_attributes = {
-  .name = "defaultTask",
+/* Definitions for Default */
+osThreadId_t DefaultHandle;
+const osThreadAttr_t Default_attributes = {
+  .name = "Default",
   .stack_size = 256 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
-/* Definitions for LED_Task_10ms */
-osThreadId_t LED_Task_10msHandle;
-const osThreadAttr_t LED_Task_10ms_attributes = {
-  .name = "LED_Task_10ms",
+/* Definitions for myTask02 */
+osThreadId_t myTask02Handle;
+const osThreadAttr_t myTask02_attributes = {
+  .name = "myTask02",
+  .stack_size = 256 * 4,
+  .priority = (osPriority_t) osPriorityNormal,
+};
+/* Definitions for myTask03 */
+osThreadId_t myTask03Handle;
+const osThreadAttr_t myTask03_attributes = {
+  .name = "myTask03",
   .stack_size = 256 * 4,
   .priority = (osPriority_t) osPriorityNormal,
 };
@@ -69,7 +75,8 @@ static void MPU_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART3_UART_Init(void);
 void StartDefaultTask(void *argument);
-
+void UART_ReceiveMsg(void *argument);
+void OTA_CheckBootReq(void *argument);
 
 /* USER CODE BEGIN PFP */
 
@@ -114,7 +121,6 @@ int main(void)
   MX_GPIO_Init();
   MX_USART3_UART_Init();
   /* USER CODE BEGIN 2 */
-  UART_Manager_Init();
 
   /* USER CODE END 2 */
 
@@ -138,11 +144,14 @@ int main(void)
   /* USER CODE END RTOS_QUEUES */
 
   /* Create the thread(s) */
-  /* creation of defaultTask */
-  defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+  /* creation of Default */
+  DefaultHandle = osThreadNew(StartDefaultTask, NULL, &Default_attributes);
 
-  /* creation of LED_Task_10ms */
-  LED_Task_10msHandle = osThreadNew(StartTask02, NULL, &LED_Task_10ms_attributes);
+  /* creation of myTask02 */
+  myTask02Handle = osThreadNew(UART_ReceiveMsg, NULL, &myTask02_attributes);
+
+  /* creation of myTask03 */
+  myTask03Handle = osThreadNew(OTA_CheckBootReq, NULL, &myTask03_attributes);
 
   /* USER CODE BEGIN RTOS_THREADS */
   /* add threads, ... */
@@ -159,16 +168,9 @@ int main(void)
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  char MSG[] = "HELLO\r\n";
+
   while (1)
   {
-	 // printf("%s\n",RX_Buffer);
-
-	  	  	  //printf("%c",RX_Buffer);
-
-	  //HAL_UART_Transmit(&huart3, (uint8_t*)MSG, strlen(MSG), 100);
-	  //UART_Manager_5ms();
-
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -272,7 +274,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(LED_GPIO_Port, LED_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, GPIO_PIN_7, GPIO_PIN_RESET);
 
   /*Configure GPIO pin : PA8 */
   GPIO_InitStruct.Pin = GPIO_PIN_8;
@@ -282,12 +284,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Alternate = GPIO_AF0_MCO;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
-  /*Configure GPIO pin : LED_Pin */
-  GPIO_InitStruct.Pin = LED_Pin;
+  /*Configure GPIO pin : PB7 */
+  GPIO_InitStruct.Pin = GPIO_PIN_7;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
-  HAL_GPIO_Init(LED_GPIO_Port, &GPIO_InitStruct);
+  HAL_GPIO_Init(GPIOB, &GPIO_InitStruct);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
@@ -300,7 +302,7 @@ static void MX_GPIO_Init(void)
 
 /* USER CODE BEGIN Header_StartDefaultTask */
 /**
-  * @brief  Function implementing the defaultTask thread.
+  * @brief  Function implementing the Init thread.
   * @param  argument: Not used
   * @retval None
   */
@@ -311,13 +313,48 @@ void StartDefaultTask(void *argument)
   /* Infinite loop */
   for(;;)
   {
-
-    osDelay(1);
+    HAL_GPIO_TogglePin(GPIOB, GPIO_PIN_7);
+    osDelay(500);
   }
   /* USER CODE END 5 */
 }
 
+/* USER CODE BEGIN Header_UART_ReceiveMsg */
+/**
+* @brief Function implementing the myTask02 thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_UART_ReceiveMsg */
+void UART_ReceiveMsg(void *argument)
+{
+  /* USER CODE BEGIN UART_ReceiveMsg */
+  /* Infinite loop */
+  for(;;)
+  {
 
+    osDelay(1);
+  }
+  /* USER CODE END UART_ReceiveMsg */
+}
+
+/* USER CODE BEGIN Header_OTA_CheckBootReq */
+/**
+* @brief Function implementing the myTask03 thread.
+* @param argument: Not used
+* @retval None
+*/
+/* USER CODE END Header_OTA_CheckBootReq */
+void OTA_CheckBootReq(void *argument)
+{
+  /* USER CODE BEGIN OTA_CheckBootReq */
+  /* Infinite loop */
+  for(;;)
+  {
+    osDelay(1);
+  }
+  /* USER CODE END OTA_CheckBootReq */
+}
 
  /* MPU Configuration */
 
@@ -349,28 +386,6 @@ void MPU_Config(void)
 }
 
 /**
-  * @brief  Period elapsed callback in non blocking mode
-  * @note   This function is called  when TIM6 interrupt took place, inside
-  * HAL_TIM_IRQHandler(). It makes a direct call to HAL_IncTick() to increment
-  * a global variable "uwTick" used as application time base.
-  * @param  htim : TIM handle
-  * @retval None
-  */
-void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
-{
-  /* USER CODE BEGIN Callback 0 */
-
-  /* USER CODE END Callback 0 */
-  if (htim->Instance == TIM6)
-  {
-    HAL_IncTick();
-  }
-  /* USER CODE BEGIN Callback 1 */
-
-  /* USER CODE END Callback 1 */
-}
-
-/**
   * @brief  This function is executed in case of error occurrence.
   * @retval None
   */
@@ -379,7 +394,9 @@ void Error_Handler(void)
   /* USER CODE BEGIN Error_Handler_Debug */
   /* User can add his own implementation to report the HAL error return state */
   __disable_irq();
-
+  while (1)
+  {
+  }
   /* USER CODE END Error_Handler_Debug */
 }
 #ifdef USE_FULL_ASSERT

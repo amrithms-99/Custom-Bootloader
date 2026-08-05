@@ -17,3 +17,18 @@ Application image validation
 Bootloader-to-application jump mechanism  
 Firmware header handling  
 CRC validation  
+
+Architecture 
+OTA_Manager_10ms()
+- checks OTA flag
+- if set , writes to Flash
+- System reset
+
+UART_Manager_10ms()
+Receives UART messages and displays them
+Receives BOOT request and sets OTA flag
+
+LED_Manager_10ms()
+blinks led every 10ms
+
+A Hardware interrupt ISR to set OTA flag for Master control

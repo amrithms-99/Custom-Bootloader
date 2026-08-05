@@ -31,7 +31,7 @@ extern "C" {
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-
+#include "cmsis_os2.h"
 /* USER CODE END Includes */
 
 /* Exported types ------------------------------------------------------------*/
@@ -57,11 +57,9 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
-#define LED_Pin GPIO_PIN_7
-#define LED_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
-
+ extern osThreadId_t OTA_TaskHandle;
 /* USER CODE END Private defines */
 
 #ifdef __cplusplus

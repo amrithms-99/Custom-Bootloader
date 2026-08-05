@@ -1,0 +1,2 @@
+../Application/User/Core/UART/UART_Manager.c:51:13:UART_Manager_Init	8	static
+../Application/User/Core/UART/UART_Manager.c:59:6:HAL_UART_RxCpltCallback	16	static
